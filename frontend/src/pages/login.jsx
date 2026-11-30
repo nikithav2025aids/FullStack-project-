@@ -1,40 +1,40 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { email } from 'zod';
+import API from '../components/api';
 
 function Login() {
     const location = useLocation();
 
     const [logindata, setLogindata] = useState({
-        username: "",
+        email: "",
         password: ""
     });
 
     const navigate = useNavigate();
 
     function handlechange(e) {
+        e.preventDefault();
         setLogindata({
             ...logindata,
             [e.target.name]: e.target.value
         });
     }
 
-    const formsubmit = (e) => {
+    const formsubmit = async(e) => {
         e.preventDefault();
+        //const registerdata = location.state;
 
-        const registerdata = location.state;
-
-        console.log("Login data", logindata);
-        console.log("Register data", registerdata);
-
-        if ( logindata.username === registerdata.name && logindata.password === registerdata.password) {
-            console.log("Login success")
-            navigate("/dashboard", {
-                state: logindata
-            });
-        } else {
-            alert("Invalid credentials");
-        }
-    };
+        try{
+        const response=await API.post("/api/user/login",logindata)
+        if(response.data.success===true){
+        alert("Login successful");
+        navigate("/dashboard",{state:response.data.message})
+       }
+    } catch(error){
+      console.log(error)
+    }
+  }
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-green-300 p-4">
@@ -46,16 +46,16 @@ function Login() {
                 </h2>
 
                 <div className="mb-5">
-                    <label htmlFor="username" className="block mb-2 text-black font-semibold">
-                        Username
+                    <label htmlFor="email" className="block mb-2 text-black font-semibold">
+                        email
                     </label>
                     <input
-                        id="username"
-                        type="text"
-                        placeholder="Enter your username"
+                        id="email"
+                        type="email"
+                        placeholder="Enter your email"
                         required
-                        name="username"
-                        value={logindata.username}
+                        name="email"
+                        value={logindata.email}
                         onChange={handlechange}
                         className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                     />

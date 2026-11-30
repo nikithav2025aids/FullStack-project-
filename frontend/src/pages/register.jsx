@@ -13,7 +13,7 @@ function Register() {
 
    
     const onSubmit1 = async (data) => {
-    console.log(data);
+    console.log(data)
 
     try {
         const response = await API.post("/api/user/register", data);

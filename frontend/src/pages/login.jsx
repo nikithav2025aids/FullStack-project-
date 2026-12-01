@@ -5,13 +5,12 @@ import API from '../components/api';
 
 function Login() {
     const location = useLocation();
-
+    const navigate = useNavigate();
+    
     const [logindata, setLogindata] = useState({
         email: "",
         password: ""
-    });
-
-    const navigate = useNavigate();
+    });    
 
     function handlechange(e) {
         e.preventDefault();

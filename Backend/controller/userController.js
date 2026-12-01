@@ -2,14 +2,24 @@ const User = require("../models/user")
 
 const loginUser = async(req,res)=>{
     try{
+        //const { email, password } = req.body;
+        //const user = await User.findOne({ email });
+        //if(!email){
+        //    return res.status(400).json({
+           //     success:false,
+             //   message:"No email Exsit"
+         //   })
         const { email, password } = req.body;
+
         const user = await User.findOne({ email });
-        if(!email){
+
+        if(!user){
             return res.status(400).json({
                 success:false,
-                message:"No email Exsit"
-            });
+                message:"No email exists"
+            })
         }
+        
 
         if(user.password !== password){
               return res.status(400).json({
@@ -30,8 +40,12 @@ const loginUser = async(req,res)=>{
             })
         })
 
-    }catch(error){
-        console.log(response.data.user)
+    } catch(error){
+        res.status(500).json({
+            success:false,
+            message:"Login Failed",
+            error:error.message
+        })
     }
 }
 
@@ -39,12 +53,12 @@ const registerUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
         
-         if(!name || !email || !password || !age){
-            return res.status(400).json({
-                success:false,
-                message:"Every field required"
-            })
-        }
+         //if(!name || !email || !password || !age){
+            //return res.status(400).json({
+               // success:false,
+               // message:"Every field required"
+            //})
+        
         const existinguser=await User.findOne({email})
         if(existinguser){
             return res.status(409).json({
@@ -68,10 +82,12 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+
+
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
-            data: error
+            data: error.message
         })
     }
 }

@@ -1,6 +1,7 @@
 function AdminDashboard() {
     return (
-        <div>AdminDashboard</div>
+        <div className="bg-[#e6f4f1] h-screen w-full">AdminDashboard</div>
+        
     );
 }
 

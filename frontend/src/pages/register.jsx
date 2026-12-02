@@ -9,31 +9,29 @@ function Register() {
 
     const { register, handleSubmit, formState: { errors } } = useForm({
         resolver: zodResolver(registerschema)
-    });
+    })
 
    
-    const onSubmit1 = async (data) => {
-    console.log(data)
-
+    const onSubmit1 = async (data) => {   
     try {
-        const response = await API.post("/api/user/register", data);
+        const response = await API.post("/api/user/register", data)
 
         if (response.data.success === true) {
             alert("Registration successful");
-            navigate("/login",{
-                state:data
-            });
+            navigate("/login")
+        } else{
+            console.log(response.data)
         }
     } 
     catch (error) {
         console.log(error.response.data.message);
         alert(error.response?.data?.message || "Registration failed");
     }
-};
+}
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-green-300 p-4">
-            <form onSubmit={handleSubmit(onSubmit1)} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
+            <form onSubmit1={handleSubmit(onSubmit1)} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
 
                 <h2 className="text-3xl font-bold text-center mb-8 text-black-800">
                     Create Account

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { email } from 'zod';
 import API from '../components/api';
 
 function Login() {
@@ -20,25 +19,26 @@ function Login() {
         });
     }
 
-    const formsubmit = async(e) => {
-        e.preventDefault();
-        //const registerdata = location.state;
-
-        try{
-        const response=await API.post("/api/user/login",logindata)
-        if(response.data.success===true){
-        alert("Login successful");
-        navigate("/dashboard",{state:response.data.message})
-       }
+    const handlesubmit = async (event) => {
+    event.preventDefault();
+    try{
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        
+        localStorage.setItem("token", response.data.token)
+        
+        alert("login success");
+        navigate("/dashboard", {state: response.data.user})
+      }
     } catch(error){
-      console.log(error)
+      console.log(error.response.data);
     }
-  }
+  };
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-green-300 p-4">
 
-            <form onSubmit={formsubmit} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
+            <form onSubmit1={handlesubmit} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
 
                 <h2 className="text-xl font-bold text-center mb-8 text-black">
                     Welcome Back,Good to see you!!

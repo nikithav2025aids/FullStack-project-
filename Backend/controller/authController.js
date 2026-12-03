@@ -111,7 +111,7 @@ const loginUser = async(req,res) => {
         }
     });
     } catch(error){
-        console.log(response.data.user)
+       next(error)
     }
 }
 

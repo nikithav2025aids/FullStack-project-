@@ -12,22 +12,22 @@ function Register() {
     })
 
    
-    const onSubmit1 = async (data) => {   
-    try {
-        const response = await API.post("/api/user/register", data)
-
-        if (response.data.success === true) {
-            alert("Registration successful");
-            navigate("/login")
-        } else{
-            console.log(response.data)
+   const onSubmit1 = async (data)=>{
+        try{
+            const response = await API.post("/api/users/register",
+                data
+            )
+            if(response.data.success===true){
+                alert("register success");
+                navigate("/")
+            }else{
+                console.log(response.data)
+            }
+        }catch(error){
+            console.log(error.response.data)
         }
-    } 
-    catch (error) {
-        console.log(error.response.data.message);
-        alert(error.response?.data?.message || "Registration failed");
+       
     }
-}
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-green-300 p-4">

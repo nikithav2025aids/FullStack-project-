@@ -23,7 +23,7 @@ function Login() {
     const handlesubmit = async (event) => {
     event.preventDefault();
     try{
-      const response = await API.post("/api/users/login", logindata)
+      const response = await API.post("/api/auth/login", logindata)
       if(response.data.success === true){
         
         //const token = response.data.token;
@@ -44,15 +44,16 @@ function Login() {
       
            
       }
-    } catch(error){
-      console.log(error.response.data);
-    }
+    } catch (error) {
+    console.log(error);
+    alert(error.response?.data?.message || "Login failed");
+     }
   };
 
     return (
         <div className="min-h-screen flex justify-center items-center bg-green-300 p-4">
 
-            <form onSubmit1={handlesubmit} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
+            <form onSubmit={handlesubmit} className="w-full max-w-md bg-green-200 p-8 rounded-xl shadow-xl">
 
                 <h2 className="text-xl font-bold text-center mb-8 text-black">
                     Welcome Back,Good to see you!!

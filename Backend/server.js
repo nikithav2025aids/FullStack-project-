@@ -3,22 +3,35 @@ const cors = require("cors")
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
+connectDB()
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errormiddleware = require("./middleware/errormiddleware")
 const app = express()
-connectDB()
-app.use(cors())
+
+const allowedorigins = [ "http://localhost:5173" ]
+
+const corsOption = {
+    origin: function(origin,callback) {
+        if(!origin) {
+            return callback(null,true)
+        }
+        if(allowedorigins.includes(origin)) {
+            callback(null,true);
+        } else {
+            callback(new Error("Not allowed by cors"))
+        }
+    },
+    methods : ["GET","POSt","PUT","DELETE","PATCH"],
+    allowedhead : ["Content-Type","Authorization"]
+}
+ 
+app.use(cors(corsOption))
 app.use(express.json())
-app.use("/api/user", authRoutes)
+app.use("/api/auth", authRoutes)
 app.use("/api/user", userRoutes)
 app.use(errormiddleware)
-app.get("/api/get", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "ok success"
-    })
-})
+
 app.listen(5000, () => {
     console.log("Server is running on port 5000")
 })

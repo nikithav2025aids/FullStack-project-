@@ -26,7 +26,7 @@ function Login() {
       const response = await API.post("/api/auth/login", logindata)
       if(response.data.success === true){
         
-        //const token = response.data.token;
+        const token = response.data.token;
 
         localStorage.setItem("token", response.data.token)
         const decode = jwtDecode(token);

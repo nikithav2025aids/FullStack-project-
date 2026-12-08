@@ -1,11 +1,11 @@
 const express = require("express")
 const router = express.Router();
 
-
+const {getusers, getuserbyId, updateuserprofile, uploadProfilePhoto, getProfilePhoto} = require("../controller/userController");
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
+const upload = require("../middleware/uploadmiddleware");
 
-const { getusers , getuserbyId, updateuserprofile } = require("../controller/userController");
 
 
 router.get("/getUsers",
@@ -20,4 +20,19 @@ router.get("/getuserbyId",
 )
 
 router.patch("/updateuser",authmiddleware,authorizedrole("admin"),updateuserprofile)
+
+router.post(
+  "/upload-profile-photo",
+  authmiddleware,
+  upload.single("profilePhoto"),
+  uploadProfilePhoto
+);
+
+
+router.get(
+  "/get-profile-photo",
+  authmiddleware,
+  getProfilePhoto
+);
+
 module.exports = router;

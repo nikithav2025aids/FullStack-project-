@@ -32,12 +32,6 @@ const corsOption = {
 app.use(cors(corsOption))
 app.use(express.json())
 
-app.get("/", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Backend is running successfully"
-    })
-})
 
 app.use(limiter)
 app.use("/api/auth",limiter, authRoutes)

@@ -26,11 +26,18 @@ const corsOption = {
         }
     },
     methods : ["GET","POST","PUT","DELETE","PATCH"],
-   allowedHeaders: ["Content-Type", "Authorization"]
+    allowedHeaders: ["Content-Type", "Authorization"]
 }
  
 app.use(cors(corsOption))
 app.use(express.json())
+
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Backend is running successfully"
+    })
+})
 
 app.use(limiter)
 app.use("/api/auth",limiter, authRoutes)

@@ -11,7 +11,8 @@ const limiter = require("./middleware/ratelimitting")
 const app = express()
 app.set('trust proxy', 1);
 
-const allowedorigins = [ "http://localhost:5173,https://full-stack-project-2xz2.vercel.app" ]
+const allowedorigins = [ "http://localhost:5173",
+    "https://full-stack-project-2xz2.vercel.app" ]
 
 const corsOption = {
     origin: function(origin,callback) {
@@ -24,8 +25,8 @@ const corsOption = {
             callback(new Error("Not allowed by cors"))
         }
     },
-    methods : ["GET","POSt","PUT","DELETE","PATCH"],
-    allowedhead : ["Content-Type","Authorization"]
+    methods : ["GET","POST","PUT","DELETE","PATCH"],
+   allowedHeaders: ["Content-Type", "Authorization"]
 }
  
 app.use(cors(corsOption))

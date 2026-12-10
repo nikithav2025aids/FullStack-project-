@@ -9,6 +9,7 @@ connectDB()
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const taskRoutes = require("./routes/taskRoutes")
+const teamRoutes = require("./routes/teamRoutes")
 const errormiddleware = require("./middleware/errormiddleware")
 const limiter = require("./middleware/ratelimitting")
 
@@ -41,7 +42,7 @@ app.use(limiter)
 app.use("/api/auth", authRoutes)
 app.use("/api/user", userRoutes)
 app.use("/api/tasks", taskRoutes)
-
+app.use("/api/team", teamRoutes)
 app.use(errormiddleware)
 
 app.listen(5000, () => {

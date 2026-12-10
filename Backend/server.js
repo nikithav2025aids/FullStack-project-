@@ -2,42 +2,46 @@ const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
+
 dotenv.config()
 connectDB()
+
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
-const taskRoutes = require("./routes/taskRoutes") 
+const taskRoutes = require("./routes/taskRoutes")
 const errormiddleware = require("./middleware/errormiddleware")
 const limiter = require("./middleware/ratelimitting")
-const app = express()
-app.set('trust proxy', 1);
 
-const allowedorigins = [ "http://localhost:5173",
-    "https://full-stack-project-2xz2.vercel.app" ]
+const app = express()
+
+app.set("trust proxy", 1)
+
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://full-stack-project-one-gamma.vercel.app"
+]
 
 const corsOption = {
-    origin: function(origin,callback) {
-        if(!origin) {
-            return callback(null,true)
-        }
-        if(allowedorigins.includes(origin)) {
-            callback(null,true);
+    origin: function(origin, callback) {
+        if (!origin || allowedorigins.includes(origin)) {
+            callback(null, true)
         } else {
             callback(new Error("Not allowed by cors"))
         }
     },
-    methods : ["GET","POST","PUT","DELETE","PATCH"],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }
- 
+
 app.use(cors(corsOption))
 app.use(express.json())
 
-
 app.use(limiter)
-app.use("/api/auth",limiter, authRoutes)
-app.use("/api/user",limiter, userRoutes)
-app.use("/api/tasks",limiter, taskRoutes)
+
+app.use("/api/auth", authRoutes)
+app.use("/api/user", userRoutes)
+app.use("/api/tasks", taskRoutes)
+
 app.use(errormiddleware)
 
 app.listen(5000, () => {

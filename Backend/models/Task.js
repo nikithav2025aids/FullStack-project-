@@ -6,22 +6,30 @@ const taskSchema = new mongoose.Schema({
         required: true,
         unique: true
     },
-    userId: {
-        type: String,
-        required: true
-
-    },
-     title: {
+    title: {
         type: String,
         required: true
     },
     description: {
         type: String
     },
+    teamId: {
+        type: String,
+        required: true
+    },
+    projectId: {
+        type: String,
+        required: true
+    },
+    assignedMember: {
+        type: String,
+        required: true
+    },
     status: {
         type: String,
+        enum: ["Pending", "Ongoing", "Completed"],
         default: "Pending"
     }
 });
 
-module.exports = mongoose.model("Task",taskSchema);
+module.exports = mongoose.model("Task", taskSchema);
